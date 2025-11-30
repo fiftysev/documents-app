@@ -9,7 +9,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="document-item">
+  <div class="document-item" v-bind="$attrs">
     <div class="thumbnail">
       <img :src="image || emptyImagePlaceholder" alt="" />
     </div>
@@ -74,6 +74,13 @@ defineProps<{
     .size {
       font-size: 12px;
       color: var(--color-text-secondary);
+    }
+  }
+
+  &.selected {
+    .info .title,
+    .info .size {
+      color: #ffffff;
     }
   }
 }

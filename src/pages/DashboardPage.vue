@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { TheHeader } from '@/components';
-import DocumentsViewCard from '@/components/documents/DocumentsViewCard.vue';
+import { TheHeader, UCard } from '@/components';
+import { DocumentsSidebar, DocumentDetails } from '@/components/documents';
 </script>
 
 <template>
@@ -11,7 +11,12 @@ import DocumentsViewCard from '@/components/documents/DocumentsViewCard.vue';
       </template>
     </TheHeader>
     <section class="content">
-      <DocumentsViewCard />
+      <UCard>
+        <div class="documents-view">
+          <DocumentsSidebar />
+          <DocumentDetails />
+        </div>
+      </UCard>
     </section>
   </section>
 </template>
@@ -27,6 +32,12 @@ import DocumentsViewCard from '@/components/documents/DocumentsViewCard.vue';
   .content {
     flex: 1;
     min-height: 0;
+  }
+
+  .documents-view {
+    @include m.row();
+    height: 100%;
+    overflow: hidden;
   }
 }
 </style>

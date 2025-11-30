@@ -1,36 +1,38 @@
 <script setup lang="ts">
 import { UInput } from '@/components/base';
 import DocumentItem from './DocumentItem.vue';
-import type { DocumentModel } from '@/types/documents';
+import { Icon } from '@iconify/vue';
+import { useDocumentsStore } from '@/stores/documents';
+import { storeToRefs } from 'pinia';
 
-defineProps<{
-  documents: DocumentModel[];
-}>();
-
-const searchQueryModel = defineModel<string>('search');
-
-defineEmits<{
-  select: [id: number];
-}>();
+const documentsStore = useDocumentsStore();
+const { searchQuery, documents, isLoading, activeDocument } = storeToRefs(documentsStore);
 </script>
 
 <template>
   <aside class="documents-sidebar">
     <div class="search-section">
       <h3 class="section-title">Поиск документа</h3>
-      <UInput v-model="searchQueryModel" placeholder="Введите ID документа" />
+      <UInput v-model="searchQuery" placeholder="Введите ID документа" />
     </div>
 
     <div class="results-section">
       <h3 class="section-title">Результаты</h3>
-      <div class="results-list" v-if="documents && documents.length">
+      <Icon
+        v-if="isLoading"
+        icon="material-symbols:progress-activity"
+        width="64"
+        class="loading-icon"
+      />
+      <div class="results-list" v-else-if="documents && documents.length">
         <DocumentItem
           v-for="doc in documents"
+          :class="{ selected: doc.id === activeDocument?.id }"
           :key="doc.id"
           :name="doc.name"
-          size="12mb"
           :image="doc.image"
-          @click="$emit('select', doc.id)"
+          size="12mb"
+          @click="documentsStore.setActiveDocument(doc.id)"
         />
       </div>
       <p v-else class="empty-state">Ничего не найдено</p>
@@ -73,9 +75,19 @@ defineEmits<{
     overflow-y: auto;
   }
 
+  .loading-icon {
+    @include m.spin();
+    margin: auto;
+  }
+
   .empty-state {
     color: var(--color-text-secondary);
     font-size: 14px;
+  }
+
+  .selected {
+    background-color: var(--color-primary);
+    color: #fff !important;
   }
 }
 </style>
