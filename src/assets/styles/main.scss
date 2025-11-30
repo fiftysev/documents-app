@@ -1,0 +1,27 @@
+@import './base.scss';
+
+#app {
+  height: 100%;
+  padding: 50px;
+  font-weight: normal;
+}
+
+:root {
+  --size-xs: 4px;
+  --size-s: 8px;
+  --size-m: 16px;
+  --size-l: 24px;
+  --size-xl: 32px;
+
+  --default-shadow: 0px 0px 10px 0px #0000001a;
+
+  --color-surface: #fbfbfb;
+  --color-bg-primary: #fdfdfd;
+
+  --color-text-primary: #000000;
+  --color-text-secondary: #6c757d;
+
+  --color-primary: #0d6efd;
+  --color-danger: #dc3545;
+  --color-border: #e0e0e0;
+}
