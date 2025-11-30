@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { NotificationProvider } from './components';
 import { DashboardPage } from './pages';
 </script>
 
@@ -6,6 +7,8 @@ import { DashboardPage } from './pages';
   <main class="app-container">
     <DashboardPage />
   </main>
+
+  <NotificationProvider />
 </template>
 
 <style scoped lang="scss">

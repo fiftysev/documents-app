@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { TheHeader, UCard } from '@/components';
+import { TheHeader } from '@/components';
+import { UCard } from '@/components/base';
 import { DocumentsSidebar, DocumentDetails } from '@/components/documents';
 </script>
 

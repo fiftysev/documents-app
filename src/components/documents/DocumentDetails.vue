@@ -27,8 +27,10 @@ function handleDelete() {
       <div class="document-info">
         <h2 class="document-title">{{ activeDocument.name }}</h2>
         <div class="document-actions">
-          <UButton @click="handleDownload" variant="primary" >Скачать</UButton>
-          <UButton @click="handleDelete" variant="danger" :disabled="!activeDocument.image">Удалить</UButton>
+          <UButton @click="handleDownload" variant="primary">Скачать</UButton>
+          <UButton @click="handleDelete" variant="danger" :disabled="!activeDocument.image"
+            >Удалить</UButton
+          >
         </div>
         <div class="document-description">
           <h3 class="description-title">Описание:</h3>
@@ -53,7 +55,7 @@ function handleDelete() {
 
   .content-view {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
     justify-content: flex-start;
     gap: var(--size-l);
   }

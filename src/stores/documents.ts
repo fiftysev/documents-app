@@ -3,8 +3,11 @@ import type { DocumentModel } from '@/types/documents';
 import { useDebouncedRef } from '@/utils';
 import { defineStore } from 'pinia';
 import { ref, watch } from 'vue';
+import { useNotificationsStore } from './notifications';
+import { NotificationType } from '@/types/notifications';
 
 export const useDocumentsStore = defineStore('documents', () => {
+  const notificationsStore = useNotificationsStore();
   const searchQuery = useDebouncedRef('', 500);
 
   const documents = ref<DocumentModel[]>([]);
@@ -21,7 +24,13 @@ export const useDocumentsStore = defineStore('documents', () => {
       try {
         documents.value = await documentsServiceInstance.fetchDocumentsBySearchQuery(newValue);
       } catch (e) {
-        console.error(e);
+        if (e instanceof Error) {
+          notificationsStore.notify({
+            title: e.message,
+            type: NotificationType.Error,
+            duration: 5000,
+          });
+        }
       }
 
       isLoading.value = false;
@@ -52,6 +61,12 @@ export const useDocumentsStore = defineStore('documents', () => {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
+
+    notificationsStore.notify({
+      title: 'Документ скачан!',
+      type: NotificationType.Success,
+      duration: 5000,
+    });
   }
 
   function deleteActiveDocument() {
@@ -60,6 +75,12 @@ export const useDocumentsStore = defineStore('documents', () => {
     const idToDelete = activeDocument.value.id;
     documents.value = documents.value.filter((doc) => doc.id !== idToDelete);
     activeDocument.value = null;
+
+    notificationsStore.notify({
+      title: 'Документ удален',
+      type: NotificationType.Success,
+      duration: 5000,
+    });
   }
 
   function clearActiveDocument() {
